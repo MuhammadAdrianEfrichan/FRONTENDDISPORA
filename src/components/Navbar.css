@@ -1,0 +1,402 @@
+/* ===== GOOGLE FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --primary:       #1a5c3a;
+  --primary-light: #236b45;
+  --primary-hover: #2d7d55;
+  --accent:        #d4a847;
+  --accent-light:  #e8c06a;
+  --white:         #ffffff;
+  --cream:         #fffef8;
+  --cream-dark:    #f5f2e8;
+  --text-dark:     #0f2e1d;
+  --text-mid:      #2a4a35;
+  --border:        rgba(26,92,58,0.13);
+  --nav-height:    90px;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ===== WRAPPER ===== */
+.navbar-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  font-family: 'Source Sans 3', sans-serif;
+  box-shadow: 0 2px 16px rgba(26,92,58,0.10);
+}
+
+/* ===== TOP ACCENT BAR ===== */
+.navbar-topbar {
+  background: linear-gradient(90deg, #1a5c3a 0%, #d4a847 50%, #1a5c3a 100%);
+  height: 4px;
+  width: 100%;
+}
+
+/* ===== MAIN HEADER ===== */
+.navbar-header {
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: var(--nav-height);
+  border-bottom: 2.5px solid #1a5c3a;
+  gap: 20px;
+}
+
+/* ===== BRAND ===== */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.logo {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.brand-divider {
+  width: 2px;
+  height: 46px;
+  background: linear-gradient(to bottom, var(--accent), var(--accent-light));
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #1a5c3a;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.brand-text p {
+  margin: 5px 0 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'Source Sans 3', sans-serif;
+}
+
+/* ===== DESKTOP NAV ===== */
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.desktop-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 0;
+}
+
+.desktop-nav-item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+/* Nav link / button */
+.desktop-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  font-family: 'Source Sans 3', sans-serif;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  position: relative;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.desktop-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+  transition: width 0.25s ease;
+}
+
+.desktop-nav-link:hover {
+  color: #1a5c3a;
+}
+
+.desktop-nav-link:hover::after {
+  width: calc(100% - 20px);
+}
+
+.desktop-chevron {
+  font-size: 10px;
+  opacity: 0.5;
+  transition: transform 0.25s;
+  margin-top: 1px;
+  font-family: sans-serif;
+}
+
+.desktop-chevron.open {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* ===== DESKTOP DROPDOWN ===== */
+.desktop-dropdown {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 0;
+  background-color: var(--cream);
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 16px 48px rgba(26,92,58,0.13);
+  list-style: none;
+  padding: 8px 0;
+  margin: 0;
+  min-width: 240px;
+  z-index: 9999;
+  border-top: 3px solid var(--accent);
+  animation: dropFade 0.18s ease;
+}
+
+.desktop-nav-item:nth-last-child(-n+3) .desktop-dropdown {
+  left: auto;
+  right: 0;
+}
+
+@keyframes dropFade {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.desktop-dropdown li {
+  border-bottom: 1px solid rgba(26,92,58,0.07);
+}
+
+.desktop-dropdown li:last-child {
+  border-bottom: none;
+}
+
+.desktop-dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  font-family: 'Source Sans 3', sans-serif;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, padding-left 0.2s;
+  white-space: nowrap;
+}
+
+.desktop-dropdown-link::before {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+
+.desktop-dropdown-link:hover {
+  background-color: var(--cream-dark);
+  color: #1a5c3a;
+  padding-left: 28px;
+}
+
+.desktop-dropdown-link:hover::before {
+  opacity: 1;
+}
+
+/* ===== HAMBURGER — mobile only ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 8px;
+  flex-shrink: 0;
+  border: 2px solid #1a5c3a;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.hamburger:hover {
+  background: var(--cream-dark);
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: #1a5c3a;
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu-wrapper {
+  display: none;
+}
+
+.mobile-menu-wrapper.open {
+  display: block;
+  background-color: var(--cream);
+  border-top: 3px solid var(--accent);
+  box-shadow: 0 8px 32px rgba(26,92,58,0.12);
+  overflow-y: auto;
+  max-height: 80vh;
+}
+
+.navbar-menu {
+  list-style: none;
+  padding: 8px 0 16px;
+  margin: 0;
+}
+
+.navbar-menu > li {
+  border-bottom: 1px solid rgba(26,92,58,0.08);
+}
+
+.navbar-menu > li:last-child {
+  border-bottom: none;
+}
+
+.navbar-menu li a {
+  display: block;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  font-family: 'Source Sans 3', sans-serif;
+  padding: 14px 28px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.navbar-menu li a:hover {
+  color: #1a5c3a;
+  background-color: var(--cream-dark);
+}
+
+.submenu-title {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-dark);
+  font-family: 'Source Sans 3', sans-serif;
+  transition: color 0.2s, background 0.2s;
+}
+
+.submenu-title:hover {
+  color: #1a5c3a;
+  background-color: var(--cream-dark);
+}
+
+.mobile-chevron {
+  font-size: 12px;
+  opacity: 0.6;
+  transition: transform 0.25s;
+  flex-shrink: 0;
+  font-family: sans-serif;
+}
+
+.mobile-chevron.open {
+  transform: rotate(180deg);
+  opacity: 1;
+  color: #1a5c3a;
+}
+
+.submenu {
+  list-style: none;
+  padding: 4px 0 8px 0;
+  margin: 0 20px 4px 28px;
+  background-color: var(--cream-dark);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 0 6px 6px;
+}
+
+.submenu li {
+  border-bottom: 1px solid rgba(26,92,58,0.06);
+}
+
+.submenu li:last-child {
+  border-bottom: none;
+}
+
+.submenu li a {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--text-dark) !important;
+  font-family: 'Source Sans 3', sans-serif !important;
+  padding: 11px 18px !important;
+}
+
+.submenu li a:hover {
+  color: #1a5c3a !important;
+  background-color: rgba(26,92,58,0.07) !important;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+  .desktop-nav { display: none !important; }
+  .hamburger   { display: flex !important; }
+  .navbar-header { padding: 0 24px; }
+}
+
+@media (max-width: 480px) {
+  .navbar-header { padding: 0 16px; }
+  .brand-text h1 { font-size: 22px; }
+  .brand-text p  { font-size: 9.5px; }
+  .logo { width: 48px; height: 48px; }
+  .brand-divider { height: 36px; }
+}

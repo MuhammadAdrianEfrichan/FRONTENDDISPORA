@@ -1,0 +1,47 @@
+
+
+/* HILANGKAN OVERFLOW KANAN */
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* WRAPPER UTAMA (optional tapi bagus) */
+.home-container {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* SEMUA SECTION FULL WIDTH TAPI AMAN */
+section {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* IMAGE & MEDIA BIAR TIDAK KELUAR */
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* FIX ELEMAN ABSOLUTE (biasanya dari Hero) */
+.hero,
+[class*="hero"] {
+  overflow: hidden;
+}
+
+/* PREVENT ELEMENT MELEBAR */
+.container,
+[class*="container"] {
+  max-width: 100%;
+}
+
+/* FLEX / GRID ANTI OVERFLOW */
+.row,
+[class*="row"] {
+  flex-wrap: wrap;
+}
+
+

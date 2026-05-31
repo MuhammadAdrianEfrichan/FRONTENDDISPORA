@@ -1,0 +1,533 @@
+/* ===== FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+:root {
+  --orange:      #FF7733;
+  --orange-dark: #e05e1a;
+  --silver:      #B9BBB6;
+  --dark:        #1a1a1a;
+  --white:       #ffffff;
+}
+
+/* ===== SECTION ===== */
+.kal-section {
+  position: relative;
+  padding: 40px 80px;
+  background: linear-gradient(160deg, #f4f4f2 0%, #eceae6 60%, #f0ece6 100%);
+  font-family: 'Source Sans 3', sans-serif;
+  overflow: hidden;
+}
+
+/* ── Decorations ── */
+.kal-deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+.kal-deco-1 {
+  width: 460px;
+  height: 460px;
+  border: 1.5px solid rgba(255,119,51,0.11);
+  top: -130px;
+  right: -100px;
+  animation: kalSpin 38s linear infinite;
+}
+.kal-deco-2 {
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(185,187,182,0.25);
+  bottom: -60px;
+  left: -50px;
+  animation: kalSpin 28s linear infinite reverse;
+}
+.kal-deco-dots {
+  position: absolute;
+  bottom: 80px;
+  right: 5%;
+  width: 110px;
+  height: 110px;
+  background-image: radial-gradient(circle, rgba(255,119,51,0.25) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+}
+@keyframes kalSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ===== HEADER ===== */
+.kal-header-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.kal-kicker {
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.kal-kicker-line {
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: #c8a97e;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.kal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.kal-sub {
+  font-size: 15px;
+  color: #666;
+  margin: 0;
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+/* Month Navigator */
+.kal-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--white);
+  border-radius: 12px;
+  padding: 12px 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.09);
+  border-top: 3px solid var(--orange);
+  flex-shrink: 0;
+}
+
+.kal-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255,119,51,0.35);
+  background: none;
+  color: var(--orange);
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+  line-height: 1;
+}
+.kal-nav-btn:hover {
+  background: var(--orange);
+  color: var(--white);
+  border-color: var(--orange);
+}
+
+.kal-nav-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 110px;
+}
+
+.kal-nav-month {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.1;
+  text-transform: capitalize;
+}
+
+.kal-nav-year {
+  font-size: 12.5px;
+  color: #888;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+/* ===== LAYOUT ===== */
+.kal-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* ===== CALENDAR GRID WRAP ===== */
+.kal-grid-wrap {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 6px 32px rgba(0,0,0,0.09);
+  border-top: 3px solid var(--orange);
+}
+
+/* Legend */
+.kal-legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(185,187,182,0.25);
+}
+
+.kal-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #666;
+}
+
+.kal-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.kal-legend-dot-today {
+  background: transparent;
+  border: 2px solid var(--orange);
+}
+
+/* Grid */
+.kal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.kal-day-name {
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px 0 10px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.kal-day-name.kal-sunday { color: rgba(255,119,51,0.6); }
+
+.kal-empty { min-height: 72px; }
+
+/* Day cell */
+.kal-day {
+  min-height: 72px;
+  padding: 6px 6px 8px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: default;
+  font-family: 'Source Sans 3', sans-serif;
+  transition: background 0.2s, border-color 0.2s;
+  position: relative;
+}
+
+.kal-day.kal-sunday .kal-day-num { color: rgba(255,119,51,0.7); }
+
+.kal-day.kal-has-event {
+  cursor: pointer;
+  background: rgba(255,119,51,0.04);
+  border-color: rgba(255,119,51,0.15);
+}
+.kal-day.kal-has-event:hover {
+  background: rgba(255,119,51,0.09);
+  border-color: rgba(255,119,51,0.35);
+}
+
+.kal-day.kal-today {
+  border-color: var(--orange);
+  background: rgba(255,119,51,0.06);
+}
+
+.kal-day.kal-selected {
+  background: rgba(255,119,51,0.13);
+  border-color: var(--orange);
+  box-shadow: 0 2px 12px rgba(255,119,51,0.2);
+}
+
+.kal-day-num {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+.kal-today-badge {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--orange);
+  background: rgba(255,119,51,0.12);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-top: 2px;
+}
+
+.kal-event-pill {
+  margin-top: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--dark);
+  background: rgba(255,119,51,0.08);
+  padding: 3px 7px;
+  border-radius: 5px;
+  border-left: 3px solid var(--orange);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+  text-align: left;
+}
+
+/* ===== SIDEBAR ===== */
+.kal-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Info Card ── */
+.kal-info-card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.09);
+  border-top: 3px solid var(--orange);
+}
+
+.kal-info-header {
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid rgba(185,187,182,0.2);
+}
+
+.kal-info-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.kal-info-body {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kal-info-kategori {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid;
+  align-self: flex-start;
+}
+
+.kal-info-event-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.kal-info-event-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--orange);
+  margin: 0;
+}
+
+.kal-info-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.kal-info-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.kal-info-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #999;
+}
+
+.kal-info-value {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.kal-info-empty {
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.kal-info-empty-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+  opacity: 0.4;
+}
+
+.kal-info-empty p {
+  font-size: 14px;
+  color: #aaa;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Upcoming Events ── */
+.kal-upcoming {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.09);
+  border-top: 3px solid var(--silver);
+}
+
+.kal-upcoming-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dark);
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid rgba(185,187,182,0.2);
+}
+
+.kal-upcoming-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.kal-upcoming-item {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 13px 16px 13px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(185,187,182,0.15);
+  text-align: left;
+  font-family: 'Source Sans 3', sans-serif;
+  transition: background 0.2s;
+  width: 100%;
+}
+.kal-upcoming-item:last-child { border-bottom: none; }
+.kal-upcoming-item:hover,
+.kal-upcoming-item.kal-upcoming-active {
+  background: rgba(255,119,51,0.06);
+}
+
+.kal-upcoming-strip {
+  width: 4px;
+  height: 40px;
+  border-radius: 0 3px 3px 0;
+  flex-shrink: 0;
+  margin-right: 14px;
+}
+
+.kal-upcoming-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.kal-upcoming-judul {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.3;
+}
+
+.kal-upcoming-meta {
+  font-size: 12px;
+  color: #888;
+}
+
+.kal-upcoming-arrow {
+  font-size: 18px;
+  color: var(--orange);
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  padding-left: 8px;
+}
+.kal-upcoming-item:hover .kal-upcoming-arrow,
+.kal-upcoming-item.kal-upcoming-active .kal-upcoming-arrow {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+.kal-upcoming-empty {
+  font-size: 13.5px;
+  color: #aaa;
+  padding: 16px 20px;
+  margin: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .kal-layout {
+    grid-template-columns: 1fr;
+  }
+  .kal-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .kal-sidebar { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .kal-section { padding: 56px 16px 60px; }
+  .kal-header-row { flex-direction: column; align-items: flex-start; }
+  .kal-nav { width: 100%; justify-content: space-between; }
+  .kal-title { font-size: 24px; }
+  .kal-day { min-height: 54px; }
+  .kal-event-pill { display: none; }
+}

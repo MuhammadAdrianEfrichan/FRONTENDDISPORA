@@ -1,0 +1,344 @@
+/* ============================================================
+   IKM.CSS — Indeks Kepuasan Masyarakat + Realisasi Belanja
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+.ikm2-section *,
+.ikm2-section *::before,
+.ikm2-section *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── SECTION WRAP ── */
+.ikm2-section {
+  padding: 70px;
+  background: #f7f6f2;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ══════════════════════════════
+   SECTION HEADER
+══════════════════════════════ */
+.ikm2-section-header {
+  margin-bottom: 40px;
+}
+
+.ikm2-section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ikm2-kicker-line {
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: #c8a97e;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.ikm2-kicker-icon {
+  font-size: 14px;
+}
+
+.ikm2-kicker-text {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #F26522;
+}
+
+.ikm2-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.18;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.ikm2-section-sub {
+  font-size: 15px;
+  color: #6b7280;
+  line-height: 1.75;
+  max-width: 520px;
+}
+
+/* ── WRAPPER ── */
+.ikm2-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ── CARD ── */
+.ikm2-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 22px 24px;
+  border: 1px solid rgba(0,0,0,0.07);
+  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── CARD HEADER ── */
+.ikm2-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.ikm2-card-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.ikm2-title--green { color: #2a9d4f; }
+.ikm2-title--red   { color: #e05c2a; }
+
+/* ── SELECT ── */
+.ikm2-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  padding: 7px 30px 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+  min-width: 150px;
+}
+.ikm2-select:hover { border-color: #9ca3af; }
+.ikm2-select:focus { border-color: #2a9d4f; box-shadow: 0 0 0 3px rgba(42,157,79,0.10); }
+
+/* ── IKM 3 KOTAK NILAI ── */
+.ikm2-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.ikm2-val-box {
+  background: #f8f9f8;
+  border: 1px solid #e5e7e5;
+  border-radius: 10px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.ikm2-val-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+}
+
+.ikm2-val-number {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1a1c1a;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ikm2-val-green {
+  font-size: 14px;
+  color: #2a9d4f;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ── RESPONDEN ── */
+.ikm2-responden {
+  padding: 14px 0 10px;
+  border-top: 1px solid #f0f0ee;
+}
+.ikm2-responden-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a1c1a;
+  margin-bottom: 6px;
+}
+.ikm2-responden-row {
+  font-size: 13px;
+  color: #4b5563;
+  font-weight: 400;
+}
+.ikm2-responden-row strong {
+  font-weight: 700;
+  color: #1a1c1a;
+}
+
+.ikm2-sumber {
+  font-size: 11px;
+  color: #b0b8b0;
+  font-style: italic;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed #e5e7eb;
+}
+
+/* ── LEGEND ── */
+.ikm2-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4b5563;
+  margin-bottom: 12px;
+}
+.ikm2-legend-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.ikm2-dot--red  { background: #e05c2a; }
+.ikm2-dot--gray { background: #c8c8c8; }
+
+/* ── INFO ROWS ── */
+.ikm2-info-rows {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 4px;
+}
+.ikm2-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid #f5f5f3;
+  gap: 16px;
+}
+.ikm2-info-row:last-child { border-bottom: none; }
+
+.ikm2-info-label {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #3a3d3a;
+}
+.ikm2-info-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1c1a;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── DONUT CHART ── */
+.ikm2-donut-wrap {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  margin: 14px auto 6px;
+}
+
+.ikm2-donut-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+}
+.ikm2-donut-pct {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1a1c1a;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.ikm2-donut-sub {
+  font-size: 9px;
+  font-weight: 700;
+  color: #9ca3af;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ── REALISASI FOOTER ── */
+.ikm2-real-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ikm2-real-footer p {
+  font-size: 11px;
+  color: #9ca3af;
+  line-height: 1.55;
+}
+.ikm2-real-footer p:last-child {
+  font-style: italic;
+  color: #b0b8b0;
+}
+
+/* ── LOADING ── */
+.ikm2-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  font-size: 13px;
+  color: #9ca3af;
+  gap: 10px;
+}
+.ikm2-loading::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e5e7eb;
+  border-top-color: #e05c2a;
+  border-radius: 50%;
+  animation: ikm2spin 0.75s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes ikm2spin { to { transform: rotate(360deg); } }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .ikm2-section  { padding: 56px 6%; }
+  .ikm2-wrapper  { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .ikm2-section  { padding: 48px 4%; }
+  .ikm2-wrapper  { gap: 14px; }
+  .ikm2-card     { padding: 16px; }
+  .ikm2-values   { grid-template-columns: 1fr 1fr; }
+  .ikm2-select   { min-width: unset; }
+  .ikm2-donut-wrap { width: 130px; height: 130px; }
+}

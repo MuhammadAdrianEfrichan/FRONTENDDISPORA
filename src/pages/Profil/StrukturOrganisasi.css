@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #0d2144;
+  --navy-2:  #163060;
+  --gold:    #c8962a;
+  --gold-dim:rgba(200,150,42,0.09);
+  --white:   #ffffff;
+  --bg:      #f2f4f8;
+  --border:  #dce3ef;
+  --text:    #0d1e35;
+  --muted:   #526070;
+  --light:   #8898aa;
+  --sh:      0 2px 12px rgba(13,33,68,0.07);
+  --sh-lg:   0 10px 36px rgba(13,33,68,0.13);
+  --r:       10px;
+}
+
+.struktur-organisasi-page {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── BANNER ── */
+.struktur-organisasi-page .banner {
+  position: relative;
+  background: linear-gradient(110deg,#1a1208 0%,#231a0d 30%,#2a1f0f 55%,#1e1508 100%) !important;
+  padding: 56px 10% 52px;
+  overflow: hidden;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.struktur-organisasi-page .banner::before {
+  content: '';
+  position: absolute; right: -40px; top: -40px;
+  width: 360px; height: 360px;
+  background: radial-gradient(ellipse at center,
+    rgba(200,140,30,0.30) 0%, rgba(180,110,20,0.12) 40%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+.struktur-organisasi-page .banner::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(-45deg,
+    transparent, transparent 22px,
+    rgba(255,255,255,0.012) 22px, rgba(255,255,255,0.012) 23px);
+  pointer-events: none; z-index: 0;
+}
+
+.struktur-organisasi-page .banner-content {
+  position: relative; z-index: 1; max-width: 700px;
+}
+
+.struktur-organisasi-page .banner-content::before {
+  content: 'PROFIL LEMBAGA';
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(200,150,42,0.85);
+  margin-bottom: 10px;
+}
+
+.struktur-organisasi-page .banner-content::after {
+  content: '';
+  display: block;
+  width: 32px; height: 1px;
+  background: rgba(200,150,42,0.45);
+  margin-bottom: 14px;
+}
+
+.struktur-organisasi-page .banner-content h1 {
+  font-family: 'Noto Serif', serif !important;
+  font-size: clamp(28px, 4vw, 44px) !important;
+  font-weight: 700 !important;
+  color: #f5ede0 !important;
+  line-height: 1.2; letter-spacing: -.5px;
+  margin: 0 0 10px;
+}
+
+.struktur-organisasi-page .banner-content p {
+  font-family: 'Noto Serif', serif !important;
+  font-size: 15px; font-style: italic;
+  color: rgba(220,190,140,0.65) !important; margin: 0;
+}
+
+.struktur-organisasi-page .banner-ornament {
+  position: relative; z-index: 1;
+  color: rgba(200,150,42,0.40);
+  flex-shrink: 0; width: 180px;
+}
+
+/* ── CONTENT ── */
+.struktur-organisasi-page .content {
+  padding: 64px 10% 80px;
+  background: var(--bg);
+}
+
+.struktur-organisasi-page .container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ── Gambar sticky ── */
+.struktur-organisasi-page .image-section {
+  position: sticky; top: 28px;
+}
+
+.struktur-organisasi-page .image-wrapper {
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--sh-lg);
+  border: 1px solid var(--border);
+  transition: transform .3s, box-shadow .3s;
+}
+
+.struktur-organisasi-page .image-wrapper:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px rgba(13,33,68,0.15);
+}
+
+.struktur-organisasi-page .struktur-image {
+  width: 100%; height: auto; display: block;
+}
+
+.struktur-organisasi-page .image-overlay {
+  padding: 12px 18px;
+  background: var(--navy);
+  border-top: 1px solid rgba(200,150,42,0.2);
+}
+
+.struktur-organisasi-page .image-caption {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: .5px;
+  color: rgba(200,150,42,0.7);
+  text-align: center;
+}
+
+/* ── Kolom kanan ── */
+.struktur-organisasi-page .right-column {
+  display: flex; flex-direction: column; gap: 52px;
+}
+
+/* ── Departments heading ── */
+.struktur-organisasi-page .departments-section > h2 {
+  font-family: 'Noto Serif', serif;
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 700; color: var(--navy); margin-bottom: 4px;
+}
+
+.struktur-organisasi-page .departments-section > h2::after {
+  content: '';
+  display: block; width: 36px; height: 2px;
+  background: var(--gold); margin-top: 8px; border-radius: 2px;
+}
+
+.struktur-organisasi-page .section-subtitle {
+  font-size: 13.5px; font-style: italic;
+  color: var(--muted); margin: 10px 0 24px;
+}
+
+/* ── Departments list ── */
+.struktur-organisasi-page .departments-grid {
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--sh-lg);
+}
+
+.struktur-organisasi-page .department-card {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: background .2s;
+  animation: soFadeIn .5s ease both;
+}
+
+@keyframes soFadeIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.struktur-organisasi-page .department-card:nth-child(1){animation-delay:.05s}
+.struktur-organisasi-page .department-card:nth-child(2){animation-delay:.10s}
+.struktur-organisasi-page .department-card:nth-child(3){animation-delay:.15s}
+.struktur-organisasi-page .department-card:nth-child(4){animation-delay:.20s}
+.struktur-organisasi-page .department-card:nth-child(5){animation-delay:.25s}
+.struktur-organisasi-page .department-card:nth-child(6){animation-delay:.30s}
+.struktur-organisasi-page .department-card:nth-child(7){animation-delay:.35s}
+.struktur-organisasi-page .department-card:last-child { border-bottom: none; }
+
+/* Gold bar kiri */
+.struktur-organisasi-page .department-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, var(--gold), rgba(200,150,42,0.4));
+  opacity: 0; transition: opacity .2s; z-index: 2;
+}
+
+/* Arrow kanan */
+.struktur-organisasi-page .department-card::after {
+  content: '›';
+  position: absolute; right: 20px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px; color: var(--light);
+  transition: color .2s, right .2s, transform .2s;
+  line-height: 1;
+}
+
+.struktur-organisasi-page .department-card:hover,
+.struktur-organisasi-page .department-card.expanded {
+  background: var(--gold-dim);
+}
+
+.struktur-organisasi-page .department-card:hover::before,
+.struktur-organisasi-page .department-card.expanded::before { opacity: 1; }
+
+.struktur-organisasi-page .department-card:hover::after,
+.struktur-organisasi-page .department-card.expanded::after {
+  color: var(--gold); right: 16px;
+  transform: translateY(-50%) rotate(90deg);
+}
+
+/* Header row */
+.struktur-organisasi-page .dept-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 52px 18px 20px;
+  position: relative; z-index: 1;
+}
+
+.struktur-organisasi-page .dept-icon {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+  transition: background .2s, border-color .2s;
+}
+
+.struktur-organisasi-page .department-card:hover .dept-icon,
+.struktur-organisasi-page .department-card.expanded .dept-icon {
+  background: var(--gold-dim);
+  border-color: rgba(200,150,42,0.4);
+}
+
+.struktur-organisasi-page .department-card h3 {
+  font-family: 'Noto Serif', serif;
+  font-size: 15px; font-weight: 700;
+  color: var(--navy); line-height: 1.3; flex: 1;
+}
+
+/* Deskripsi — tersembunyi saat tidak expanded */
+.struktur-organisasi-page .dept-desc {
+  font-size: 13.5px; color: var(--muted); line-height: 1.75;
+  padding: 0 52px 18px 72px;
+  border-top: 1px solid var(--border);
+  position: relative; z-index: 1;
+}
+
+.struktur-organisasi-page .department-card:not(.expanded) .dept-desc,
+.struktur-organisasi-page .department-card:not(.expanded) .expand-btn { display: none; }
+
+.struktur-organisasi-page .expand-btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid rgba(200,150,42,0.35);
+  padding: 5px 14px; border-radius: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; font-weight: 500; cursor: pointer;
+  transition: background .2s, color .2s;
+  position: relative; z-index: 1;
+}
+
+.struktur-organisasi-page .expand-btn:hover {
+  background: var(--gold);
+  color: var(--white);
+  border-color: var(--gold);
+}
+
+/* ── Info section ── */
+.struktur-organisasi-page .info-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding-top: 4px;
+}
+
+.struktur-organisasi-page .info-box {
+  background: var(--white);
+  border-radius: var(--r);
+  padding: 28px 30px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  box-shadow: var(--sh);
+  position: relative; overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.struktur-organisasi-page .info-box::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at top left, var(--gold-dim), transparent 65%);
+  opacity: 0; transition: opacity .35s; pointer-events: none;
+}
+
+.struktur-organisasi-page .info-box:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sh-lg);
+}
+
+.struktur-organisasi-page .info-box:hover::before { opacity: 1; }
+
+.struktur-organisasi-page .info-box h3 {
+  font-family: 'Noto Serif', serif;
+  font-size: 16px; font-weight: 700; color: var(--navy);
+  margin-bottom: 12px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  position: relative; z-index: 1;
+}
+
+.struktur-organisasi-page .info-box p {
+  font-size: 14px; color: var(--muted);
+  line-height: 1.85; position: relative; z-index: 1;
+}
+
+.struktur-organisasi-page .info-box p strong {
+  color: var(--navy); font-weight: 600;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .struktur-organisasi-page .content { padding: 48px 6% 64px; }
+  .struktur-organisasi-page .container { grid-template-columns: 1fr; gap: 32px; }
+  .struktur-organisasi-page .image-section { position: static; }
+  .struktur-organisasi-page .banner-ornament { display: none; }
+}
+
+@media (max-width: 560px) {
+  .struktur-organisasi-page .banner { padding: 36px 5%; flex-direction: column; align-items: flex-start; }
+  .struktur-organisasi-page .content { padding: 32px 5% 52px; }
+  .struktur-organisasi-page .info-section { grid-template-columns: 1fr; }
+  .struktur-organisasi-page .dept-desc { padding: 0 20px 16px 58px; }
+}

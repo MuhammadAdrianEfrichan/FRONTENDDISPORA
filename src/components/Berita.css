@@ -1,0 +1,574 @@
+/* ===== GOOGLE FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ===== VARIABLES ===== */
+:root {
+  --orange:         #F26522;
+  --orange-light:   #FF8C42;
+  --orange-pale:    #FFF0E8;
+  --orange-dim:     rgba(242, 101, 34, 0.1);
+  --orange-border:  rgba(242, 101, 34, 0.25);
+
+  --silver:         #8A8F8A;
+  --silver-light:   #C4C8C4;
+  --silver-pale:    #F0F1EF;
+  --silver-border:  rgba(138, 143, 138, 0.2);
+
+  --bg:             #F7F7F5;
+  --bg-white:       #FFFFFF;
+  --bg-alt:         #F2F3F0;
+
+  --text-dark:      #1A1C1A;
+  --text-body:      #3A3D3A;
+  --text-sub:       #6A6E6A;
+  --text-muted:     #9A9E9A;
+
+  --radius-sm:      8px;
+  --radius-md:      14px;
+  --radius-lg:      20px;
+
+  --shadow-sm:      0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md:      0 6px 24px rgba(0,0,0,0.08);
+  --shadow-lg:      0 16px 48px rgba(0,0,0,0.13);
+  --shadow-orange:  0 8px 28px rgba(242, 101, 34, 0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ═══════════════════════════════════
+   SECTION
+═══════════════════════════════════ */
+.berita-section {
+  position: relative;
+  padding: 88px 96px;  
+  background:
+    radial-gradient(ellipse at 95% 5%,  rgba(242, 101, 34, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 5%  95%, rgba(138, 143, 138, 0.05) 0%, transparent 50%),
+    #F7F7F5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow: hidden;
+  color: var(--text-dark);
+}
+
+/* ── Dekorasi ── */
+.berita-deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+.berita-deco-1 {
+  width: 480px;
+  height: 480px;
+  border: 1.5px solid rgba(242, 101, 34, 0.07);
+  top: -140px;
+  left: -100px;
+  animation: spinSlow 40s linear infinite;
+}
+.berita-deco-dots {
+  position: absolute;
+  top: 60px;
+  right: 8%;
+  width: 110px;
+  height: 110px;
+  background-image: radial-gradient(circle, rgba(242,101,34,0.18) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ═══════════════════════════════════
+   HEADER
+═══════════════════════════════════ */
+.berita-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+}
+
+.berita-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.berita-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--orange);
+  border-radius: 2px;
+}
+
+.berita-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.18;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.berita-title span { color: var(--orange); }
+
+.berita-sub {
+  font-size: 15px;
+  color: var(--text-sub);
+  max-width: 500px;
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+/* Tombol lihat semua */
+.btn-lihat-semua {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 24px;
+  background: var(--orange);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow-orange);
+}
+.btn-lihat-semua:hover {
+  background: #D4550E;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(242, 101, 34, 0.28);
+}
+
+/* ═══════════════════════════════════
+   GRID UTAMA
+═══════════════════════════════════ */
+.berita-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 28px;
+}
+
+/* ═══════════════════════════════════
+   FEATURE CARD (Berita Utama)
+═══════════════════════════════════ */
+.berita-feature {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-white);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--silver-border);
+  border-top: 3px solid var(--orange);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.berita-feature:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(0,0,0,0.14);
+}
+
+.berita-feature-img-wrap {
+  position: relative;
+  overflow: hidden;
+  height: 280px;
+}
+.berita-feature-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease, filter 0.4s ease;
+  filter: saturate(0.9) brightness(0.97);
+}
+.berita-feature:hover .berita-feature-img {
+  transform: scale(1.05);
+  filter: saturate(1) brightness(1);
+}
+.berita-feature-gradient {
+  position: absolute;
+  inset: 40% 0 0 0;
+  background: linear-gradient(to bottom, transparent, rgba(242, 101, 34, 0.06));
+  pointer-events: none;
+}
+
+.berita-feature-body {
+  padding: 26px 28px 28px;
+  background: var(--bg-white);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.berita-feature-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.berita-meta-date,
+.berita-meta-read {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.berita-meta-sep {
+  color: var(--silver-light);
+  font-size: 12px;
+}
+
+.berita-feature-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.38;
+  color: var(--text-dark);
+  letter-spacing: -0.01em;
+}
+
+.berita-feature-ringkas {
+  font-size: 14.5px;
+  color: var(--text-sub);
+  line-height: 1.75;
+  margin: 0 0 20px;
+  flex: 1;
+}
+
+.berita-feature-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--silver-border);
+  padding-top: 16px;
+}
+.berita-meta-penulis {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* ═══════════════════════════════════
+   TOMBOL BACA
+═══════════════════════════════════ */
+.btn-baca {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 20px;
+  background: var(--orange);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.btn-baca:hover {
+  background: #D4550E;
+  transform: translateX(2px);
+}
+
+.btn-baca-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--orange);
+  text-decoration: none;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+.btn-baca-sm:hover {
+  color: #D4550E;
+  gap: 9px;
+}
+
+/* ═══════════════════════════════════
+   BADGE
+═══════════════════════════════════ */
+.berita-badge {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  background: var(--orange-pale);
+  color: var(--orange);
+  border: 1px solid var(--orange-border);
+}
+
+.berita-badge--silver {
+  background: var(--silver-pale);
+  color: var(--silver);
+  border-color: var(--silver-border);
+}
+
+/* ═══════════════════════════════════
+   KOLOM KANAN
+═══════════════════════════════════ */
+.berita-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Secondary card */
+.berita-secondary {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--silver-border);
+  border-top: 3px solid var(--orange);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.berita-secondary:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.berita-secondary-img-wrap {
+  overflow: hidden;
+  height: 160px;
+}
+.berita-secondary-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease, filter 0.4s ease;
+  filter: saturate(0.9);
+}
+.berita-secondary:hover .berita-secondary-img {
+  transform: scale(1.05);
+  filter: saturate(1);
+}
+
+.berita-secondary-body {
+  padding: 18px 20px 20px;
+}
+
+.berita-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.berita-meta-date-sm {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.berita-secondary-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 8px;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+}
+
+.berita-secondary-ringkas {
+  font-size: 13.5px;
+  color: var(--text-sub);
+  margin: 0 0 14px;
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════
+   SMALL CARDS
+═══════════════════════════════════ */
+.berita-small-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.berita-small-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--silver-border);
+  border-left: 3px solid var(--silver-light);
+  cursor: pointer;
+  transition: border-left-color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.berita-small-card:hover {
+  border-left-color: var(--orange);
+  transform: translateX(4px);
+  box-shadow: var(--shadow-md);
+}
+
+.berita-small-img-wrap { overflow: hidden; }
+.berita-small-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease, filter 0.3s ease;
+  filter: saturate(0.85);
+}
+.berita-small-card:hover .berita-small-img {
+  transform: scale(1.08);
+  filter: saturate(1);
+}
+
+.berita-small-body {
+  padding: 11px 14px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.berita-small-date {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.berita-small-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.38;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.berita-small-ringkas {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  overflow: hidden;
+  max-height: calc(1.6em * 2);
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+}
+
+/* ═══════════════════════════════════
+   FILTER PILLS
+═══════════════════════════════════ */
+.berita-filter-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--silver-border);
+  margin-top: 8px;
+}
+
+.berita-filter-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.berita-filter-pill {
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--silver-border);
+  background: var(--bg-white);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-sub);
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+.berita-filter-pill:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.berita-filter-pill.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(242, 101, 34, 0.25);
+}
+
+/* ═══════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════ */
+@media (max-width: 1200px) {
+  .berita-section { padding: 80px 7% 88px; }
+}
+
+@media (max-width: 1024px) {
+  .berita-section { padding: 72px 6% 80px; }
+  .berita-grid { grid-template-columns: 1fr; }
+  .berita-col-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .berita-small-list {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .berita-section { padding: 64px 5% 72px; }
+  .berita-col-right { grid-template-columns: 1fr; }
+  .berita-small-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .berita-section { padding: 56px 5% 64px; }
+  .berita-header { flex-direction: column; align-items: flex-start; }
+  .berita-title { font-size: 24px; }
+  .btn-lihat-semua { width: 100%; justify-content: center; }
+  .berita-feature-img-wrap { height: 210px; }
+  .berita-feature-title { font-size: 18px; }
+  .berita-feature-body { padding: 20px; }
+}
+
+@media (max-width: 400px) {
+  .berita-section { padding: 48px 4% 56px; }
+}

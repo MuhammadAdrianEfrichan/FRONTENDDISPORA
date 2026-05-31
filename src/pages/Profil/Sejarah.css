@@ -1,0 +1,548 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --navy:    #0d2144;
+  --navy-2:  #163060;
+  --gold:    #c8962a;
+  --white:   #ffffff;
+  --bg:      #f2f4f8;
+  --border:  #dce3ef;
+  --text:    #0d1e35;
+  --muted:   #526070;
+  --light:   #8898aa;
+}
+
+/* ══════════════════════════════════
+   ROOT
+══════════════════════════════════ */
+.sejarah-root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+.sejarah-root.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ══════════════════════════════════
+   HEADER — dark charcoal + gold glow
+══════════════════════════════════ */
+.sejarah-header {
+  position: relative;
+  background: linear-gradient(
+    110deg,
+    #1a1208 0%,
+    #231a0d 30%,
+    #2a1f0f 55%,
+    #1e1508 100%
+  );
+  padding: 56px 10% 52px;
+  overflow: hidden;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Glow emas pojok kanan */
+.sejarah-header::before {
+  content: '';
+  position: absolute;
+  right: -40px; top: -40px;
+  width: 360px; height: 360px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(200,140,30,0.30) 0%,
+    rgba(180,110,20,0.12) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Diagonal stripe tekstur */
+.sejarah-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent, transparent 22px,
+    rgba(255,255,255,0.012) 22px, rgba(255,255,255,0.012) 23px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Garis emas tipis di bawah banner */
+.header-accent-line {
+  position: absolute;
+  bottom: 0; left: 0; right: 0; top: auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,150,42,0.5), transparent);
+  z-index: 1;
+}
+
+.header-content {
+  position: relative; z-index: 1;
+  flex: 1;
+}
+
+.header-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(200,150,42,0.85);
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* Garis pendek di bawah kicker */
+.header-label::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: rgba(200,150,42,0.5);
+  margin-top: 8px;
+}
+
+.header-title {
+  font-family: 'Noto Serif', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  color: #f5ede0;
+  line-height: 1.2;
+  letter-spacing: -.5px;
+  margin: 0 0 8px;
+}
+
+.header-subtitle {
+  font-family: 'Noto Serif', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: rgba(220,190,140,0.65);
+  margin: 0;
+}
+
+.header-ornament {
+  position: relative; z-index: 1;
+  color: rgba(200,150,42,0.45);
+  flex-shrink: 0;
+  width: 120px;
+}
+
+/* ══════════════════════════════════
+   INTRO
+══════════════════════════════════ */
+.sejarah-intro {
+  max-width: 760px;
+  margin: 48px auto 0;
+  padding: 0 40px 40px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--border);
+}
+
+.intro-border {
+  width: 4px;
+  min-height: 100%;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  border-radius: 2px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.sejarah-intro p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ══════════════════════════════════
+   NOTICE BAR (error fallback)
+══════════════════════════════════ */
+.sejarah-notice {
+  max-width: 760px;
+  margin: 24px auto 0;
+  padding: 12px 18px;
+  background: rgba(200,150,42,0.08);
+  border: 1px solid rgba(200,150,42,0.25);
+  border-left: 4px solid var(--gold);
+  border-radius: 6px;
+  font-size: 13px;
+  color: #7a5c1e;
+}
+
+/* ══════════════════════════════════
+   SKELETON
+══════════════════════════════════ */
+.sejarah-sk {
+  display: block;
+  background: linear-gradient(90deg, #edf0f7 25%, #e2e8f2 50%, #edf0f7 75%);
+  background-size: 200% 100%;
+  animation: sejarahShimmer 1.5s infinite;
+}
+@keyframes sejarahShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.sk-dot  { cursor: default !important; }
+.sk-card { pointer-events: none; }
+
+/* ══════════════════════════════════
+   MODE HTML — konten dari CMS admin
+══════════════════════════════════ */
+.sejarah-html-wrap {
+  max-width: 760px;
+  margin: 40px auto 56px;
+  padding: 40px 48px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+  border-radius: 10px;
+  box-shadow: 0 2px 16px rgba(13,33,68,0.07);
+}
+
+.sejarah-html-title {
+  font-family: 'Noto Serif', serif;
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.3;
+  text-transform: capitalize;
+}
+
+/* Rich text content */
+.sejarah-html-content {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #2c3e50;
+}
+
+.sejarah-html-content p {
+  margin: 0 0 16px;
+}
+.sejarah-html-content p:last-child {
+  margin-bottom: 0;
+}
+
+.sejarah-html-content h1,
+.sejarah-html-content h2,
+.sejarah-html-content h3,
+.sejarah-html-content h4 {
+  font-family: 'Noto Serif', serif;
+  color: var(--navy);
+  margin: 28px 0 12px;
+  line-height: 1.3;
+}
+.sejarah-html-content h1 { font-size: 24px; }
+.sejarah-html-content h2 { font-size: 20px; }
+.sejarah-html-content h3 { font-size: 17px; }
+.sejarah-html-content h4 { font-size: 15px; }
+
+.sejarah-html-content ul,
+.sejarah-html-content ol {
+  padding-left: 22px;
+  margin: 0 0 16px;
+}
+.sejarah-html-content li { margin-bottom: 6px; }
+
+.sejarah-html-content strong,
+.sejarah-html-content b {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.sejarah-html-content em,
+.sejarah-html-content i { font-style: italic; }
+
+.sejarah-html-content img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 20px 0;
+  display: block;
+  box-shadow: 0 4px 16px rgba(13,33,68,0.1);
+}
+
+.sejarah-html-content a {
+  color: #1d6fcc;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sejarah-html-content a:hover { color: var(--navy); }
+
+.sejarah-html-content blockquote {
+  border-left: 4px solid var(--gold);
+  padding: 14px 20px;
+  margin: 24px 0;
+  background: rgba(200,150,42,0.05);
+  border-radius: 0 6px 6px 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.sejarah-html-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+}
+.sejarah-html-content th,
+.sejarah-html-content td {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.sejarah-html-content th {
+  background: rgba(13,33,68,0.05);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.sejarah-html-updated {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--light);
+  font-family: 'DM Mono', monospace;
+}
+
+/* ══════════════════════════════════
+   TIMELINE
+══════════════════════════════════ */
+.timeline-container {
+  position: relative;
+  max-width: 900px;
+  margin: 48px auto 56px;
+  padding: 0 40px;
+}
+
+/* Garis tengah */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--border) 5%, var(--border) 95%, transparent);
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: timelineIn .5s ease forwards;
+}
+
+@keyframes timelineIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Kiri */
+.timeline-item.left  { flex-direction: row-reverse; }
+.timeline-item.right { flex-direction: row; }
+
+/* Dot tengah */
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.timeline-dot span {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  border: 2px solid var(--gold);
+  transition: background .2s;
+  letter-spacing: .5px;
+}
+
+.timeline-item.active .timeline-dot span,
+.timeline-dot:hover span {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* Card */
+.timeline-card {
+  width: calc(50% - 52px);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 22px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(13,33,68,0.06);
+  transition: box-shadow .2s, border-color .2s, transform .2s;
+  position: relative;
+}
+
+.timeline-item.left  .timeline-card { margin-right: 52px; }
+.timeline-item.right .timeline-card { margin-left: 52px; }
+
+.timeline-card:hover,
+.timeline-item.active .timeline-card {
+  box-shadow: 0 8px 28px rgba(13,33,68,0.12);
+  border-color: rgba(200,150,42,0.35);
+  transform: translateY(-2px);
+}
+
+/* Connector arrow */
+.timeline-item.right .timeline-card::before {
+  content: '';
+  position: absolute;
+  left: -7px; top: 18px;
+  width: 12px; height: 12px;
+  background: var(--white);
+  border-left: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+
+.timeline-item.left .timeline-card::before {
+  content: '';
+  position: absolute;
+  right: -7px; top: 18px;
+  width: 12px; height: 12px;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+
+.timeline-item.active .timeline-card::before,
+.timeline-item:hover .timeline-card::before {
+  border-color: rgba(200,150,42,0.35);
+}
+
+.card-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-family: 'Noto Serif', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+  margin: 0 0 10px;
+}
+
+.card-body {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+.sejarah-footer {
+  text-align: center;
+  padding: 32px 20px 48px;
+  color: var(--light);
+  font-size: 13px;
+}
+
+.footer-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 16px;
+  border-radius: 2px;
+}
+
+.sejarah-footer p {
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.sejarah-footer span {
+  font-family: 'DM Mono', monospace;
+  font-size: 11.5px;
+  color: var(--light);
+}
+
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+@media (max-width: 768px) {
+  .sejarah-header { padding: 48px 6% 40px; flex-direction: column; gap: 16px; }
+  .header-ornament { display: none; }
+  .sejarah-intro { padding: 0 20px 32px; margin-top: 32px; }
+  .sejarah-html-wrap { margin: 28px 16px 40px; padding: 28px 22px; }
+
+  /* Timeline mobile — single column */
+  .timeline-container { padding: 0 16px 0 48px; }
+
+  .timeline-line { left: 16px; transform: none; }
+
+  .timeline-item.left,
+  .timeline-item.right { flex-direction: row; }
+
+  .timeline-dot {
+    left: 16px;
+    transform: translateX(-50%);
+  }
+
+  .timeline-card {
+    width: 100%;
+    margin-left: 32px !important;
+    margin-right: 0 !important;
+  }
+
+  .timeline-item.left  .timeline-card::before,
+  .timeline-item.right .timeline-card::before {
+    left: -7px; right: auto; top: 18px;
+    border-right: none; border-top: none;
+    border-left: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transform: rotate(45deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .sejarah-header { padding: 40px 5% 32px; }
+  .timeline-dot span { font-size: 9px; padding: 3px 8px; }
+  .card-title { font-size: 14px; }
+}

@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --navy:    #0d2144;
+  --navy-2:  #163060;
+  --gold:    #c8962a;
+  --gold-lt: rgba(200,150,42,0.09);
+  --white:   #ffffff;
+  --bg:      #f2f4f8;
+  --border:  #dce3ef;
+  --text:    #0d1e35;
+  --muted:   #526070;
+  --light:   #8898aa;
+  --sh:      0 2px 12px rgba(13,33,68,0.07);
+  --sh-lg:   0 10px 36px rgba(13,33,68,0.13);
+}
+
+.visi-misi-page {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ══════════════════════════════════
+   BANNER — identik Sejarah
+══════════════════════════════════ */
+.banner {
+  position: relative;
+  background: linear-gradient(110deg, #1a1208 0%, #231a0d 30%, #2a1f0f 55%, #1e1508 100%);
+  padding: 56px 10% 52px;
+  overflow: hidden;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  right: -40px; top: -40px;
+  width: 360px; height: 360px;
+  background: radial-gradient(ellipse at center,
+    rgba(200,140,30,0.30) 0%, rgba(180,110,20,0.12) 40%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+.banner-texture {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(-45deg,
+    transparent, transparent 22px,
+    rgba(255,255,255,0.012) 22px, rgba(255,255,255,0.012) 23px);
+  pointer-events: none; z-index: 0;
+}
+
+/* Garis emas bawah */
+.banner-glow {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,150,42,0.5), transparent);
+  z-index: 1;
+}
+
+.banner-content {
+  position: relative; z-index: 1;
+}
+
+.banner-kicker {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(200,150,42,0.85);
+  display: block; margin-bottom: 10px;
+}
+
+.banner-kicker-line {
+  width: 32px; height: 1px;
+  background: rgba(200,150,42,0.45);
+  margin-bottom: 14px;
+}
+
+.banner-content h1 {
+  font-family: 'Noto Serif', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700; color: #f5ede0;
+  line-height: 1.2; letter-spacing: -.5px;
+  margin: 0 0 8px;
+}
+
+.banner-content p {
+  font-family: 'Noto Serif', serif;
+  font-size: 15px; font-style: italic;
+  color: rgba(220,190,140,0.65); margin: 0;
+}
+
+.banner-ornament {
+  position: relative; z-index: 1;
+  color: rgba(200,150,42,0.4);
+  flex-shrink: 0; width: 160px;
+}
+
+/* ══════════════════════════════════
+   GAMBAR FULL WIDTH
+══════════════════════════════════ */
+.vm-hero-image {
+  position: relative;
+  margin: 56px auto 0;
+  width: 80%;
+  height: 100%;       /* hampir sehalaman */
+  min-height: auto;
+  max-height: auto;
+  overflow: hidden;
+}
+
+.vm-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* ══════════════════════════════════
+   CONTENT — kartu di bawah gambar
+══════════════════════════════════ */
+.content {
+  padding: 100px 10% 80px;
+  background: var(--bg);
+}
+
+/* Kartu "mengambang" sedikit naik ke atas gambar */
+.container {
+  max-width: 1000px;
+  margin: -56px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ══════════════════════════════════
+   KARTU VISI & MISI
+══════════════════════════════════ */
+.detail-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px 48px;
+  box-shadow: var(--sh-lg);
+  transition: box-shadow .25s, transform .25s;
+}
+
+.detail-card:hover {
+  box-shadow: 0 16px 48px rgba(13,33,68,0.15);
+  transform: translateY(-2px);
+}
+
+.visi-card {
+  border-top: 4px solid var(--gold);
+  position: relative; overflow: hidden;
+}
+
+/* Deco glow pojok kanan */
+.visi-card::after {
+  content: '';
+  position: absolute;
+  right: -30px; top: -30px;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(200,150,42,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.misi-card   { border-top: 4px solid var(--navy); }
+.vm-full-card { border-top: 4px solid var(--gold); }
+
+/* Judul kartu */
+.detail-card h2 {
+  font-family: 'Noto Serif', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--navy); margin: 0 0 6px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.detail-card h2::after {
+  content: '';
+  display: block; flex: 1; height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+  margin-left: 8px;
+}
+
+/* Body teks statis */
+.detail-card > p {
+  font-size: 16px; line-height: 1.85;
+  color: var(--muted); margin: 18px 0 0;
+}
+
+/* Misi list statis */
+.misi-list {
+  padding-left: 0; margin: 18px 0 0;
+  list-style: none;
+  display: flex; flex-direction: column; gap: 16px;
+  counter-reset: misi-counter;
+}
+
+.misi-list li {
+  counter-increment: misi-counter;
+  font-size: 16px; line-height: 1.8;
+  color: var(--muted);
+  padding-left: 40px; position: relative;
+}
+
+.misi-list li::before {
+  content: counter(misi-counter);
+  position: absolute; left: 0; top: 2px;
+  width: 26px; height: 26px;
+  background: var(--navy); color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; font-weight: 600;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ══════════════════════════════════
+   HTML CONTENT DARI API
+══════════════════════════════════ */
+.vm-html-content {
+  font-size: 16px; line-height: 1.85;
+  color: var(--muted); margin-top: 18px;
+}
+
+.vm-html-content p { margin: 0 0 14px; }
+.vm-html-content p:last-child { margin-bottom: 0; }
+
+.vm-html-content ol,
+.vm-html-content ul {
+  padding-left: 0; margin: 0;
+  list-style: none;
+  display: flex; flex-direction: column; gap: 16px;
+  counter-reset: vm-counter;
+}
+
+.vm-html-content ol li {
+  counter-increment: vm-counter;
+  padding-left: 40px; position: relative; line-height: 1.8;
+}
+
+.vm-html-content ol li::before {
+  content: counter(vm-counter);
+  position: absolute; left: 0; top: 2px;
+  width: 26px; height: 26px;
+  background: var(--navy); color: var(--white);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; font-weight: 600;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.vm-html-content ul li {
+  padding-left: 22px; position: relative; line-height: 1.8;
+}
+
+.vm-html-content ul li::before {
+  content: '';
+  position: absolute; left: 0; top: 10px;
+  width: 7px; height: 7px;
+  background: var(--gold); border-radius: 50%;
+}
+
+.vm-html-content strong, .vm-html-content b { font-weight: 700; color: var(--navy); }
+.vm-html-content em, .vm-html-content i { font-style: italic; }
+
+.vm-html-content h1,.vm-html-content h2,
+.vm-html-content h3,.vm-html-content h4 {
+  font-family: 'Noto Serif', serif;
+  color: var(--navy); margin: 22px 0 10px; line-height: 1.3;
+}
+
+.vm-html-content blockquote {
+  border-left: 4px solid var(--gold);
+  padding: 14px 20px; margin: 20px 0;
+  background: var(--gold-lt);
+  border-radius: 0 6px 6px 0;
+  color: var(--muted); font-style: italic;
+}
+
+/* Timestamp */
+.vm-updated {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--light);
+  margin: 0; padding: 16px 0 0;
+  border-top: 1px solid var(--border);
+}
+
+/* ══════════════════════════════════
+   SKELETON
+══════════════════════════════════ */
+.vm-sk {
+  display: block;
+  background: linear-gradient(90deg, #edf0f7 25%, #e2e8f2 50%, #edf0f7 75%);
+  background-size: 200% 100%;
+  animation: vmShimmer 1.5s infinite;
+}
+@keyframes vmShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+@media (max-width: 768px) {
+  .vm-hero-image { height: 60vh; min-height: 340px; }
+  .content { padding: 0 5% 60px; }
+  .container { margin-top: -36px; gap: 18px; }
+  .detail-card { padding: 28px 24px; }
+  .detail-card h2 { font-size: 19px; }
+  .misi-list li,
+  .vm-html-content { font-size: 14.5px; }
+}
+
+@media (max-width: 640px) {
+  .banner { padding: 44px 6% 40px; flex-direction: column; align-items: flex-start; }
+  .banner-ornament { display: none; }
+  .vm-hero-image { height: 50vh; }
+  .container { margin-top: -24px; }
+  .detail-card { padding: 24px 18px; }
+}
